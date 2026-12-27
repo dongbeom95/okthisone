@@ -9,3 +9,4 @@
 - 로컬 확인: `python3 -m http.server`
 - 빌드 없음. GitHub Pages가 `gh-pages` 브랜치를 배포함
 - 배포: `git push origin main main:gh-pages`
+- 주소: https://okthisone.shop (`CNAME` 파일은 지우지 말 것)
