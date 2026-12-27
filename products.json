@@ -1,0 +1,11 @@
+[
+  {
+    "no": "001",
+    "name": "구강세정기",
+    "line": "협찬 아님. 더 싼 데 있으면 거기서 사세요.",
+    "checked": "",
+    "offers": [
+      { "store": "공식몰", "url": "", "price": null, "affiliate": false }
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>됐고 이거</title>
+<meta name="description" content="영상에 나온 제품, 번호로 찾으세요.">
+<meta property="og:title" content="됐고 이거">
+<meta property="og:description" content="영상에 나온 제품, 번호로 찾으세요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-pen-script@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--box:#c69a68;--fold:#a97e4f;--tape:#ead9b8;--ink:#2a2119;--label:#fffdf8;--sub:#6b5c4b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);background:var(--box);font:16px/1.55 Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{max-width:480px;margin:auto;padding:0 16px 48px}
+header{text-align:center;padding:40px 0 24px}
+h1{margin:0 -16px 18px;padding:6px 0 10px;background:var(--tape);font:400 68px/1.1 "Nanum Pen Script",cursive;box-shadow:0 1px 0 var(--fold),0 -1px 0 var(--fold)}
+header p{margin:0;font-weight:500}
+#ad{margin:0 0 16px;padding:12px 14px;border:1px solid var(--ink);font-size:14px}
+#q{width:100%;height:48px;margin-bottom:16px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:var(--label);color:inherit;font:inherit}
+article{margin-bottom:14px;padding:18px;background:var(--label);border-radius:4px;scroll-margin-top:16px}
+article.hit{outline:4px solid var(--ink)}
+.top{display:flex;align-items:baseline;gap:12px}
+.no{font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+h2{margin:0;font-size:20px;line-height:1.3}
+.badge{margin-left:auto;flex:none;padding:1px 7px;border:1px solid var(--ink);font-size:13px;font-weight:600}
+.line{margin:8px 0 14px}
+.offer{display:flex;align-items:center;gap:8px;min-height:50px;margin-top:8px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:4px;color:inherit;font-weight:600;text-decoration:none}
+.offer.best,.offer:not(.off):hover{background:var(--ink);color:var(--label)}
+.offer .price{margin-left:auto;font-variant-numeric:tabular-nums}
+.offer small{font-weight:500}
+.offer.off{border-style:dashed;color:var(--sub);font-weight:500}
+.note{margin:10px 0 0;color:var(--sub);font-size:13px}
+a:focus-visible,input:focus-visible{outline:3px solid #1d5fd1;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>됐고 이거</h1><p>가격 비교, 후기 정독, 후회까지 제가 다 했어요.<br>영상 속 번호로 찾으세요.</p></header>
+<p id="ad" hidden></p>
+<input id="q" type="search" placeholder="번호나 제품 이름" aria-label="번호나 제품 이름으로 찾기" hidden>
+<div id="list"></div>
+<p id="msg" role="status" hidden></p>
+</main>
+<script>
+const DISCLOSURE={
+ '쿠팡':'이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+ '토스':'이 콘텐츠는 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 발생하면 일정 수수료를 지급받습니다.',
+ '네이버':'이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.'
+};
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+function card(p){
+ const a=el('article');a.id=p.no;a.dataset.k=(p.no+' '+Number(p.no)+' '+p.name).toLowerCase();
+ const top=el('div','top');top.append(el('span','no',p.no),el('h2','',p.name));
+ if(p.offers.some(o=>o.affiliate))top.append(el('span','badge','광고'));
+ a.append(top,el('p','line',p.line));
+ const priced=p.offers.filter(o=>o.url&&o.price);
+ const min=priced.length>1?Math.min(...priced.map(o=>o.price)):null;
+ p.offers.forEach(o=>{
+  const best=o.url&&min!==null&&o.price===min;
+  const b=el(o.url?'a':'div','offer'+(best?' best':'')+(o.url?'':' off'));
+  if(o.url){b.href=o.url;b.target='_blank';b.rel=o.affiliate?'sponsored noopener':'noopener'}
+  b.append(el('span','',o.url?o.store:o.store+' 링크 준비 중'));
+  if(best)b.append(el('small','','제일 쌈'));
+  if(o.price)b.append(el('span','price',o.price.toLocaleString('ko-KR')+'원'));
+  a.append(b)});
+ if(p.checked&&priced.length)a.append(el('p','note',p.checked+' 확인한 가격이에요. 지금은 다를 수 있어요.'));
+ return a}
+function jump(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ const n=location.hash.slice(1);if(!/^\d+$/.test(n))return;
+ const e=$(n.padStart(3,'0'));if(e){e.classList.add('hit');e.scrollIntoView({block:'center'})}}
+function render(ps){
+ ps=[...ps].sort((a,b)=>b.no.localeCompare(a.no));
+ $('list').append(...ps.map(card));
+ const stores=[...new Set(ps.flatMap(p=>p.offers.filter(o=>o.affiliate).map(o=>o.store)))];
+ if(stores.length){$('ad').hidden=false;$('ad').textContent='[광고] 광고 표시가 있는 제품은 링크로 구매하면 수수료를 받습니다. '+stores.map(s=>DISCLOSURE[s]||'').join(' ')}
+ $('q').hidden=ps.length<5;
+ $('q').oninput=e=>{const v=e.target.value.trim().toLowerCase();let n=0;
+  document.querySelectorAll('article').forEach(c=>{c.hidden=!c.dataset.k.includes(v);n+=!c.hidden});say(n?'':'찾는 제품이 없어요. 번호를 다시 확인해 주세요.')};
+ jump();addEventListener('hashchange',jump)}
+fetch('products.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>say('목록을 불러오지 못했어요. 새로고침해 주세요.'));
+</script>
+</body>
+</html>
