@@ -33,7 +33,7 @@ function channel(ref,ua){
 if(location.href.startsWith('https://okthisone.shop')){
  const u=new URLSearchParams(location.search).get('utm_source'),c=u?({ig:'instagram',fb:'facebook'})[u]:channel(document.referrer,navigator.userAgent),o={allow_google_signals:false,allow_ad_personalization_signals:false};
  if(c)o.page_location=location.origin+'/?utm_source='+c+'&utm_medium=social'
- gtag('js',new Date());gtag('config','G-R12RT7LK6K',o);
+ gtag('set',o);gtag('js',new Date());gtag('config','G-R12RT7LK6K',o); // 설정은 config가 아니라 set으로 넣어야 적용됨
  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-R12RT7LK6K';document.head.append(s)}
 </script>
 <style>
