@@ -20,19 +20,17 @@
 body{margin:0;min-height:100vh;color:var(--ink);background:var(--bg);font:16px/1.55 Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
 a{color:inherit}
 #ad{margin:0;padding:10px 16px;background:var(--ink);color:#fff;font-size:13px;line-height:1.5;text-align:center}
-header{padding:28px 16px 30px;background:var(--box);text-align:center}
-header img{display:block;height:128px;margin:0 auto}
-main{max-width:480px;margin:auto;padding:22px 16px 40px}
-.bio{margin:0;text-align:center;font-weight:500}
-.sns{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0 24px;padding:0;list-style:none}
-.sns a{display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:22px;background:var(--card);font-size:14px;font-weight:600;text-decoration:none}
-#q{width:100%;height:52px;margin-bottom:16px;padding:0 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit}
+header{padding:12px 16px 14px;background:var(--box);text-align:center}
+header img{display:block;width:auto;height:72px;margin:0 auto}
+main{max-width:480px;margin:auto;padding:0 16px 40px}
+.find{position:sticky;top:0;z-index:2;margin:0 -16px;padding:12px 16px;background:var(--bg)}
+#q{display:block;width:100%;height:52px;padding:0 18px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:inherit;font:inherit}
 #q::placeholder{color:var(--sub)}
-article{margin-bottom:14px;border-radius:18px;background:var(--card);overflow:hidden;scroll-margin-top:14px}
+article{margin-bottom:14px;border-radius:18px;background:var(--card);overflow:hidden;scroll-margin-top:90px}
 article.hit{box-shadow:0 0 0 3px var(--red)}
 .pic{position:relative;display:block;background:var(--line)}
 .pic img{display:block;width:100%;object-fit:cover}
-.big .pic img{aspect-ratio:1/.86}
+.big .pic img{aspect-ratio:16/9}
 .tape{position:absolute;left:50%;bottom:16px;translate:-50% 0;rotate:-1.6deg;max-width:92%;padding:3px 20px 5px;background:var(--tape);font:400 34px/1.15 Dokdo,cursive;white-space:nowrap;
 clip-path:polygon(0 0,100% 0,98.6% 14%,100% 28%,98.6% 42%,100% 57%,98.6% 71%,100% 85%,99% 100%,0 100%,1.4% 85%,0 71%,1.4% 57%,0 42%,1.4% 28%,0 14%)}
 .tape b{font-weight:400;color:var(--red)}
@@ -57,7 +55,7 @@ h2{margin:2px 0 0;font-size:21px;line-height:1.35;letter-spacing:-.01em}
 #msg{text-align:center}
 footer{padding:6px 0 0;text-align:center;font-size:14px;color:var(--sub)}
 footer a{display:inline-block;padding:12px}
-@media(hover:hover){.buy:not(.off):hover{background:#3a322c}.see:hover,.sns a:hover{background:var(--line)}}
+@media(hover:hover){.buy:not(.off):hover{background:#3a322c}.see:hover{background:var(--line)}}
 a:focus-visible,input:focus-visible{outline:3px solid #1d5fd1;outline-offset:2px}
 </style>
 </head>
@@ -65,14 +63,7 @@ a:focus-visible,input:focus-visible{outline:3px solid #1d5fd1;outline-offset:2px
 <p id="ad" hidden></p>
 <header><h1 style="margin:0"><img src="img/logo.png" width="114" height="128" alt="됐고 이거"></h1></header>
 <main>
-<p class="bio">만 원짜리 하나 사는데 후기 200개 읽는 사람입니다.<br>괜찮은 것만 알려드려요.</p>
-<ul class="sns">
-<li><a href="https://www.youtube.com/@됐고이거">유튜브</a></li>
-<li><a href="https://www.instagram.com/ok.thisone/">인스타</a></li>
-<li><a href="https://www.tiktok.com/@ok.thisone">틱톡</a></li>
-<li><a href="https://www.threads.com/@ok.thisone">스레드</a></li>
-</ul>
-<input id="q" type="search" placeholder="번호나 제품 이름으로 찾기" aria-label="번호나 제품 이름으로 찾기" hidden>
+<div class="find"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="찾는 제품 검색 (예: 구강세정기, 1)" aria-label="제품 이름이나 번호로 검색"></div>
 <div id="list"></div>
 <p id="msg" role="status" hidden></p>
 <footer><a href="mailto:rlavkgk123@naver.com">협찬 문의</a></footer>
@@ -89,9 +80,10 @@ const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const out=(e,url,ad)=>{e.href=url;e.target='_blank';e.rel=ad?'sponsored noopener':'noopener';return e};
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
 function card(p,i){
  const l=p.link,big=i===0,a=el('article',big?'big':'row');
- a.id=p.no;a.dataset.k=[p.no,Number(p.no),p.short,p.name].join(' ').toLowerCase();
+ a.id=p.no;a.dataset.k=norm([p.short,p.name,...(p.tags||[])].join(' '));
  const pic=el('div','pic');
  if(p.image){const m=el('img');m.src=p.image;m.alt=p.name;if(!big)m.loading='lazy';pic.append(m)}
  if(big&&p.image){const t=el('div','tape',p.short+'? ');t.append(el('b','','됐고 이거'));pic.append(t)}
@@ -112,9 +104,13 @@ function render(ps){
  const stores=[...new Set(ps.filter(p=>p.link.affiliate).map(p=>p.link.store))];
  $('ad').hidden=!stores.length;
  $('ad').textContent='[광고] '+stores.map(s=>DISCLOSURE[s]||FEE).join(' ');
- $('q').hidden=ps.length<5;
- $('q').oninput=e=>{const v=e.target.value.trim().toLowerCase();let n=0;
-  document.querySelectorAll('article').forEach(c=>{c.hidden=!c.dataset.k.includes(v);n+=!c.hidden});say(n?'':'찾는 제품이 없어요. 번호를 다시 확인해 주세요.')};
+ $('q').oninput=()=>{const v=$('q').value.trim(),num=v.match(/^(\d+)\s*번?$/),w=v.split(/\s+/).map(norm);let n=0;
+  document.querySelectorAll('article').forEach(c=>{
+   const ok=num&&Number(c.id)===Number(num[1])||w.every(x=>c.dataset.k.includes(x));
+   c.hidden=!ok;n+=ok});
+  say(n?'':'찾는 제품이 아직 없어요. 다른 이름으로 검색해 보세요.')};
+ $('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
+ if($('q').value)$('q').oninput();
  jump();addEventListener('hashchange',jump)}
 fetch('products.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>say('목록을 불러오지 못했어요. 새로고침해 주세요.'));
 </script>

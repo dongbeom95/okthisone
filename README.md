@@ -10,3 +10,4 @@
 - 빌드 없음. GitHub Pages가 `gh-pages` 브랜치를 배포함
 - 배포: `git push origin main main:gh-pages`
 - 주소: https://okthisone.shop (`CNAME` 파일은 지우지 말 것)
+- `products.json`의 `tags`: 사람들이 검색할 만한 다른 이름
