@@ -31,8 +31,8 @@ function channel(ref,ua){
  if(/BytedanceWebview|musical_ly|TikTok/i.test(ua))return'tiktok';
  return''}
 if(location.href.startsWith('https://okthisone.shop')){
- const c=channel(document.referrer,navigator.userAgent),o={allow_google_signals:false,allow_ad_personalization_signals:false};
- if(c&&!/[?&]utm_/.test(location.search))o.page_location=location.origin+'/?utm_source='+c+'&utm_medium=social'
+ const u=new URLSearchParams(location.search).get('utm_source'),c=u?({ig:'instagram',fb:'facebook'})[u]:channel(document.referrer,navigator.userAgent),o={allow_google_signals:false,allow_ad_personalization_signals:false};
+ if(c)o.page_location=location.origin+'/?utm_source='+c+'&utm_medium=social'
  gtag('js',new Date());gtag('config','G-R12RT7LK6K',o);
  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-R12RT7LK6K';document.head.append(s)}
 </script>
