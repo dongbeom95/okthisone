@@ -11,3 +11,4 @@
 - 배포: `git push origin main main:gh-pages`
 - 주소: https://okthisone.shop (`CNAME` 파일은 지우지 말 것)
 - `products.json`의 `tags`: 사람들이 검색할 만한 다른 이름
+- 방문 통계: GA4 `G-R12RT7LK6K` (계정 "됐고이거"). 유입 채널은 `index.html`의 `channel()`이 리퍼러와 User-Agent로 구분, 제품 클릭은 `select_item` 이벤트
