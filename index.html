@@ -18,7 +18,7 @@ main{max-width:480px;margin:auto;padding:0 16px 48px}
 header{text-align:center;padding:40px 0 24px}
 h1{margin:0 -16px 18px;padding:6px 0 10px;background:var(--tape);font:400 68px/1.1 "Nanum Pen Script",cursive;box-shadow:0 1px 0 var(--fold),0 -1px 0 var(--fold)}
 header p{margin:0;font-weight:500}
-#ad{margin:0 0 16px;padding:12px 14px;border:1px solid var(--ink);font-size:14px}
+#ad{margin:16px 0 0;padding:12px 14px;border:1px solid var(--ink);font-size:14px}
 #q{width:100%;height:48px;margin-bottom:16px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:var(--label);color:inherit;font:inherit}
 article{margin-bottom:14px;padding:18px;background:var(--label);border-radius:4px;scroll-margin-top:16px}
 article.hit{outline:4px solid var(--ink)}
@@ -35,8 +35,8 @@ a:focus-visible,input:focus-visible{outline:3px solid #1d5fd1;outline-offset:2px
 </head>
 <body>
 <main>
+<p id="ad" hidden></p>
 <header><h1>됐고 이거</h1><p>가격 비교, 후기 정독, 후회까지 제가 다 했어요.<br>영상 속 번호로 찾으세요.</p></header>
-<p id="ad" hidden>[광고] 광고 표시가 있는 제품은 링크로 구매하면 제가 수수료를 받습니다.</p>
 <input id="q" type="search" placeholder="번호나 제품 이름" aria-label="번호나 제품 이름으로 찾기" hidden>
 <div id="list"></div>
 <p id="msg" role="status" hidden></p>
@@ -65,7 +65,9 @@ function jump(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove(
 function render(ps){
  ps=[...ps].sort((a,b)=>b.no.localeCompare(a.no));
  $('list').append(...ps.map(card));
- $('ad').hidden=!ps.some(p=>p.link.affiliate);
+ const stores=[...new Set(ps.filter(p=>p.link.affiliate).map(p=>p.link.store))];
+ $('ad').hidden=!stores.length;
+ $('ad').textContent='[광고] '+stores.map(s=>DISCLOSURE[s]||'링크로 구매하면 수수료를 받습니다.').join(' ');
  $('q').hidden=ps.length<5;
  $('q').oninput=e=>{const v=e.target.value.trim().toLowerCase();let n=0;
   document.querySelectorAll('article').forEach(c=>{c.hidden=!c.dataset.k.includes(v);n+=!c.hidden});say(n?'':'찾는 제품이 없어요. 번호를 다시 확인해 주세요.')};
