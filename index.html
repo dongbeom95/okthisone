@@ -55,12 +55,15 @@ h1{margin:10px 0 0;font-size:19px;line-height:1.3}
 #q::placeholder{color:var(--sub)}
 #q::-webkit-search-cancel-button{display:none}
 #list{border-radius:16px;background:var(--card);overflow:hidden}
-.item{display:flex;align-items:center;gap:14px;padding:10px;scroll-margin-top:84px}
+#pick{margin-top:18px}
+#one{border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 2px var(--red);overflow:hidden}
+h2{margin:0 0 8px;font-size:15px;line-height:1.4}
+#rest{margin-top:10px}
+.item{display:flex;align-items:center;gap:14px;padding:10px}
 .item+.item{padding-top:0}
 .item img,.item .no-img{flex:none;width:100px;height:100px;border-radius:14px;object-fit:cover;background:var(--line)}
 .item b{font-weight:600;line-height:1.4}
 .item small{display:block;margin-top:2px;color:var(--sub);font-size:13px}
-.item.hit b{color:var(--red)}
 #msg{padding:8px 0;text-align:center}
 .ga{margin:28px 0 0;color:var(--sub);font-size:12px;text-align:center}
 @media(hover:hover){.item:hover b{text-decoration:underline;text-underline-offset:3px}}
@@ -76,7 +79,9 @@ a:focus-visible,input:focus-visible{outline:3px solid #1d5fd1;outline-offset:-3p
 <p class="bio">뭐 하나 사는데 엄청 오래 걸립니다.<br>절대 두 번 안 사려고요. 확실하게 사려고요.</p>
 <a class="mail" href="mailto:rlavkgk123@naver.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>협찬 문의</a>
 </header>
+<section id="pick" hidden><h2>영상에서 보신 제품</h2><div id="one"></div></section>
 <div class="find"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="제품 이름이나 번호 검색" aria-label="제품 이름이나 번호 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
+<h2 id="rest" hidden>다른 제품</h2>
 <div id="list"></div>
 <p id="msg" role="status" hidden></p>
 <p class="ga">방문 통계를 위해 Google 애널리틱스(쿠키)를 사용해요.</p>
@@ -107,16 +112,19 @@ let term='',found=0,sent='',timer;
 function logSearch(){clearTimeout(timer);
  if(!term||term===sent||/@|\d{5,}|\d[\d\s-]{6,}/.test(term))return;
  sent=term;gtag('event',found?'search':'search_no_result',{search_term:term.slice(0,60)})}
-function jump(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
- const n=location.hash.slice(1);if(!/^\d+$/.test(n))return;
- const e=$(n.padStart(3,'0'));if(e){e.classList.add('hit');e.scrollIntoView({block:'center'})}}
+// okthisone.shop/#001 로 들어오면 그 제품만 맨 위 섹션으로 뺀다. 검색 중에는 전체 목록으로 되돌린다.
+let cards=[];
+function place(){
+ const n=location.hash.slice(1),e=/^\d+$/.test(n)&&!$('q').value.trim()?cards.find(c=>Number(c.id)===Number(n)):null;
+ $('list').append(...cards);if(e)$('one').append(e);
+ $('pick').hidden=!e;$('rest').hidden=!e||cards.length<2}
 function render(ps){
  ps=[...ps].sort((a,b)=>b.no.localeCompare(a.no));
- $('list').append(...ps.map(card));
+ cards=ps.map(card);
  const stores=[...new Set(ps.filter(p=>p.link.affiliate).map(p=>p.link.store))];
  $('ad').hidden=!stores.length;
  $('ad').textContent=stores.map(s=>DISCLOSURE[s]||FEE).join(' ');
- $('q').oninput=()=>{const v=$('q').value.trim(),num=v.match(/^(\d+)\s*번?$/),w=v.split(/\s+/).map(norm);let n=0;
+ $('q').oninput=()=>{place();const v=$('q').value.trim(),num=v.match(/^(\d+)\s*번?$/),w=v.split(/\s+/).map(norm);let n=0;
   document.querySelectorAll('.item').forEach(c=>{
    const ok=num&&Number(c.id)===Number(num[1])||w.every(x=>c.dataset.k.includes(x));
    c.hidden=!ok;n+=ok});
@@ -124,9 +132,9 @@ function render(ps){
   say(n?'':'찾는 제품이 아직 없어요. 다른 이름으로 검색해 보세요.')};
  $('q').onblur=logSearch;
  $('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
- if($('q').value)$('q').oninput();
+ $('q').oninput();
  document.querySelector('.mail').onclick=()=>gtag('event','sponsor_click');
- jump();addEventListener('hashchange',jump)}
+ addEventListener('hashchange',()=>{place();scrollTo(0,0)})}
 fetch('products.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>say('목록을 불러오지 못했어요. 새로고침해 주세요.'));
 </script>
 </body>
