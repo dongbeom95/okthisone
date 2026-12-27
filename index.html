@@ -112,10 +112,10 @@ let term='',found=0,sent='',timer;
 function logSearch(){clearTimeout(timer);
  if(!term||term===sent||/@|\d{5,}|\d[\d\s-]{6,}/.test(term))return;
  sent=term;gtag('event',found?'search':'search_no_result',{search_term:term.slice(0,60)})}
-// okthisone.shop/#001 로 들어오면 그 제품만 맨 위 섹션으로 뺀다. 검색 중에는 전체 목록으로 되돌린다.
+// okthisone.shop/001 (또는 /#001)로 들어오면 그 제품만 맨 위 섹션으로 뺀다. 검색 중에는 전체 목록으로 되돌린다.
 let cards=[];
 function place(){
- const n=location.hash.slice(1),e=/^\d+$/.test(n)&&!$('q').value.trim()?cards.find(c=>Number(c.id)===Number(n)):null;
+ const n=location.hash.slice(1)||location.pathname.replace(/^\/|\.html$/g,''),e=/^\d+$/.test(n)&&!$('q').value.trim()?cards.find(c=>Number(c.id)===Number(n)):null;
  $('list').append(...cards);if(e)$('one').append(e);
  $('pick').hidden=!e;$('rest').hidden=!e||cards.length<2}
 function render(ps){
