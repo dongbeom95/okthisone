@@ -102,6 +102,11 @@ function card(p){
  a.append(t);
  a.addEventListener('click',()=>gtag('event','select_item',{item_list_name:'제품 목록',items:[{item_id:p.no,item_name:p.no+'. '+p.name,item_brand:l.store}]}));
  return a}
+// 검색어 기록: 입력을 멈추거나 검색창을 떠날 때 한 번. 이메일·전화번호처럼 보이는 값은 보내지 않는다.
+let term='',found=0,sent='',timer;
+function logSearch(){clearTimeout(timer);
+ if(!term||term===sent||/@|\d{5,}|\d[\d\s-]{6,}/.test(term))return;
+ sent=term;gtag('event',found?'search':'search_no_result',{search_term:term.slice(0,60)})}
 function jump(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
  const n=location.hash.slice(1);if(!/^\d+$/.test(n))return;
  const e=$(n.padStart(3,'0'));if(e){e.classList.add('hit');e.scrollIntoView({block:'center'})}}
@@ -115,9 +120,12 @@ function render(ps){
   document.querySelectorAll('.item').forEach(c=>{
    const ok=num&&Number(c.id)===Number(num[1])||w.every(x=>c.dataset.k.includes(x));
    c.hidden=!ok;n+=ok});
+  term=v.toLowerCase();found=n;clearTimeout(timer);timer=setTimeout(logSearch,1500);
   say(n?'':'찾는 제품이 아직 없어요. 다른 이름으로 검색해 보세요.')};
+ $('q').onblur=logSearch;
  $('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
  if($('q').value)$('q').oninput();
+ document.querySelector('.mail').onclick=()=>gtag('event','sponsor_click');
  jump();addEventListener('hashchange',jump)}
 fetch('products.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>say('목록을 불러오지 못했어요. 새로고침해 주세요.'));
 </script>
