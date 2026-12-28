@@ -40,5 +40,15 @@
     "image": "img/003.webp",
     "video": "https://www.youtube.com/shorts/cAhH7qTmjLY",
     "link": { "store": "쿠팡", "url": "https://link.coupang.com/a/jPnrCIxVBs", "affiliate": true }
+  },
+  {
+    "no": "004",
+    "short": "립밤",
+    "name": "바세린 립 테라피 립밤 7g",
+    "tags": ["바세린", "바셀린", "Vaseline", "립케어", "입술보호제", "립 테라피", "오리지널", "코코아버터"],
+    "line": "한 번 바르면 반나절은 가는 것 같아요.",
+    "image": "img/004.webp",
+    "video": "https://www.youtube.com/shorts/MsEuUdo-vYM",
+    "link": { "store": "쿠팡", "url": "https://link.coupang.com/a/jQZ3a3yaey", "affiliate": true }
   }
 ]
