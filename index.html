@@ -79,6 +79,7 @@ html:has(dialog[open]){overflow:hidden}
 .guide .fee{margin:0;color:#443e39;font-size:12px}
 .guide .photo{display:flex;align-items:center;gap:12px;margin:0;font-size:15px;line-height:1.45}
 .guide .photo img{flex:none;width:96px;height:96px;border-radius:12px;object-fit:cover}
+.guide .tip{margin:14px 0 0;padding:9px 12px;border:2px solid var(--red);border-radius:12px;background:#fdecea;color:var(--red);font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all}
 .guide ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
 .guide li{position:relative;padding:0 0 14px 40px;counter-increment:s}
 .guide li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:16px;font-weight:700;line-height:28px;text-align:center}
@@ -131,6 +132,7 @@ function how(p){
  if(l.affiliate)box.append(el('p','fee',DISCLOSURE[l.store]||FEE));
  box.append(h);
  if(g.photo){const f=el('p','photo'),m=el('img');m.src=p.image;m.alt='';f.append(m,el('span','',g.photo));box.append(f)}
+ if(g.tip)box.append(el('p','tip',g.tip));
  for(const s of g.steps){const i=el('li');i.append(el('b','',s.do));if(s.name)i.append(el('mark','',s.name));if(s.more)i.append(el('span','',s.more));ol.append(i)}
  box.append(ol);if(g.note)box.append(el('p','note',g.note));
  go.addEventListener('click',()=>track('select_item',p));

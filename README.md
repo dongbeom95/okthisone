@@ -14,4 +14,4 @@
 - `products.json`의 `tags`: 사람들이 검색할 만한 다른 이름
 - 방문 통계: GA4 `G-R12RT7LK6K` (계정 "됐고이거"). 유입 채널은 `index.html`의 `channel()`이 리퍼러와 User-Agent로 구분, 제품 클릭은 `select_item`, 검색은 `search`, 결과 없는 검색은 `search_no_result`(`search_term`), 협찬 문의는 `sponsor_click` 이벤트
 - `products.json`의 `hint`(선택): 버튼 위에 보이는 안내 한 줄. 링크가 검색 결과로 열려 제품을 골라야 할 때 씀
-- `products.json`의 `guide`(선택): 있으면 카드를 눌렀을 때 바로 쿠팡으로 가지 않고 찾는 방법 팝업이 뜸. `title`, `photo`(사진 옆 설명), `steps`(`do` 할 일, `name` 상품 이름 강조, `more` 설명), `note`. 팝업을 열면 `view_item`, 팝업 안의 버튼을 누르면 `select_item`이 기록됨
+- `products.json`의 `guide`(선택): 있으면 카드를 눌렀을 때 바로 쿠팡으로 가지 않고 찾는 방법 팝업이 뜸. `title`, `photo`(사진 옆 설명), `tip`(꼭 알아야 할 한 줄, 빨간 상자), `steps`(`do` 할 일, `name` 상품 이름 강조, `more` 설명), `note`. 팝업을 열면 `view_item`, 팝업 안의 버튼을 누르면 `select_item`이 기록됨
