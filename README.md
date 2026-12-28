@@ -13,3 +13,4 @@
 - 주소: https://okthisone.shop (`CNAME` 파일은 지우지 말 것)
 - `products.json`의 `tags`: 사람들이 검색할 만한 다른 이름
 - 방문 통계: GA4 `G-R12RT7LK6K` (계정 "됐고이거"). 유입 채널은 `index.html`의 `channel()`이 리퍼러와 User-Agent로 구분, 제품 클릭은 `select_item`, 검색은 `search`, 결과 없는 검색은 `search_no_result`(`search_term`), 협찬 문의는 `sponsor_click` 이벤트
+- `products.json`의 `hint`(선택): 버튼 위에 보이는 안내 한 줄. 링크가 검색 결과로 열려 제품을 골라야 할 때 씀

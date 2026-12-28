@@ -67,6 +67,7 @@ h2{margin:0 0 8px;font-size:15px;line-height:1.4}
 .item img,.item .no-img{flex:none;width:100px;height:100px;border-radius:14px;object-fit:cover;background:var(--line)}
 .item b{font-weight:600;line-height:1.4}
 .item small{display:block;margin-top:2px;color:var(--sub);font-size:13px}
+.item .hint{display:block;margin-top:6px;font-size:13px;line-height:1.45}
 .go{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:10px;background:var(--red);color:#fff;font-size:14px;font-weight:600}
 #msg{padding:8px 0;text-align:center}
 .ga{margin:28px 0 0;color:var(--sub);font-size:12px;text-align:center}
@@ -107,7 +108,7 @@ function card(p){
  const l=p.link,a=out(el('a','item'),l.url,l.affiliate);
  a.id=p.no;a.dataset.k=norm([p.short,p.name,...(p.tags||[])].join(' '));
  if(p.image){const m=el('img');m.src=p.image;m.alt='';m.loading='lazy';a.append(m)}else a.append(el('span','no-img'));
- const t=el('span');t.append(el('b','',p.no+'. '+p.name),el('small','',l.store+(l.affiliate?' · 광고':'')),el('span','go',l.store+'에서 보기'));
+ const t=el('span');t.append(el('b','',p.no+'. '+p.name),el('small','',l.store+(l.affiliate?' · 광고':'')),...(p.hint?[el('span','hint',p.hint)]:[]),el('span','go',l.store+'에서 보기'));
  a.append(t);
  a.addEventListener('click',()=>gtag('event','select_item',{item_list_name:'제품 목록',items:[{item_id:p.no,item_name:p.no+'. '+p.name,affiliation:l.store}]}));
  return a}
