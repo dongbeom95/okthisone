@@ -11,8 +11,11 @@ for p in products:
         raise SystemExit(f"번호가 잘못됐어요: {p['no']}")
     title = html.escape(p['name'], quote=True) + ' | 됐고 이거'
     out = page
-    for old, new in ((r'<title>.*?</title>', f'<title>{title}</title>'),
-                     (r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{title}">')):
+    swaps = [(r'<title>.*?</title>', f'<title>{title}</title>'),
+             (r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{title}">')]
+    if os.path.exists(f"img/og-{p['no']}.jpg"):
+        swaps.append((r'<meta property="og:image" content=".*?">', f'<meta property="og:image" content="https://okthisone.shop/img/og-{p["no"]}.jpg">'))
+    for old, new in swaps:
         out, n = re.subn(old, lambda _: new, out, count=1)
         if n != 1:
             raise SystemExit('index.html에서 제목 태그를 못 찾았어요')

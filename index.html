@@ -158,7 +158,7 @@ function place(){
  $('list').append(...cards);if(e)$('one').append(e);
  $('pick').hidden=!e;$('rest').hidden=!e||cards.length<2}
 function render(ps){
- ps=[...ps].sort((a,b)=>b.no.localeCompare(a.no));
+ ps=[...ps].sort((a,b)=>!!b.top-!!a.top||b.no.localeCompare(a.no)); // top: true인 제품이 먼저, 나머지는 최신순
  cards=ps.map(card);
  const stores=[...new Set(ps.filter(p=>p.link.affiliate).map(p=>p.link.store))];
  $('ad').hidden=!stores.length;
