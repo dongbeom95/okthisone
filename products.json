@@ -3,31 +3,63 @@
     "no": "001",
     "short": "구강세정기",
     "name": "프로벨 메디픽 구강세정기",
-    "tags": ["물치실", "워터픽", "구강세척기", "치아세정기", "휴대용"],
+    "tags": [
+      "물치실",
+      "워터픽",
+      "구강세척기",
+      "치아세정기",
+      "휴대용"
+    ],
     "line": "물통이 통째로 분리돼서 안쪽까지 씻고 말리기 편해요.",
     "image": "img/001.webp",
     "video": "https://www.youtube.com/shorts/NmLmBbR8YAA",
-    "link": { "store": "쿠팡", "url": "https://link.coupang.com/a/jO3PDzHp6q", "affiliate": true }
+    "link": {
+      "store": "쿠팡",
+      "url": "https://link.coupang.com/a/jO3PDzHp6q",
+      "affiliate": true
+    }
   },
   {
     "no": "002",
     "short": "문풍지",
     "top": true,
     "name": "3M 스카치 투명 문풍지 넓은폭",
-    "tags": ["현관문", "틈막이", "외풍", "방풍", "바람막이", "스카치", "투명문풍지"],
+    "tags": [
+      "현관문",
+      "틈막이",
+      "외풍",
+      "방풍",
+      "바람막이",
+      "스카치",
+      "투명문풍지"
+    ],
     "line": "말랑말랑하고 투명해서 붙인 티가 안 나요.",
     "image": "img/002.webp",
     "video": "https://www.youtube.com/shorts/We-tiHoxjjo",
-    "link": { "store": "쿠팡", "url": "https://link.coupang.com/a/jQRQQywOt2", "affiliate": true },
+    "link": {
+      "store": "쿠팡",
+      "url": "https://link.coupang.com/a/jQRQQywOt2",
+      "affiliate": true
+    },
     "hint": "쿠팡에서 판매량순으로 보면 맨 위 스카치 3M 넓은폭이에요",
     "guide": {
       "title": "쿠팡에서 이 문풍지 찾는 방법",
       "photo": "청록색 포장에 '투명 문풍지 넓은폭'이라고 적힌 제품이에요.",
       "tip": "1개로는 현관문 하나 붙이는 데 부족해요. 2개는 사셔야 해요.",
       "steps": [
-        { "do": "정렬을 '판매량순'으로 바꾸세요", "more": "처음에는 '쿠팡 랭킹순'으로 되어 있어요." },
-        { "do": "이 이름을 찾으세요", "name": "스카치 3M 투명문풍지 넓은폭, 2개", "more": "사진에 빨간색 '1+1' 글씨와 청록색 포장이 같이 보여요." },
-        { "do": "폭 36mm, 길이 4m인지 보세요", "more": "'좁은 폭'은 다른 제품이에요. 사진이 빨간 포장이면 1개짜리예요." }
+        {
+          "do": "정렬을 '판매량순'으로 바꾸세요",
+          "more": "처음에는 '쿠팡 랭킹순'으로 되어 있어요."
+        },
+        {
+          "do": "이 이름을 찾으세요",
+          "name": "스카치 3M 투명문풍지 넓은폭, 2개",
+          "more": "사진에 빨간색 '1+1' 글씨와 청록색 포장이 같이 보여요."
+        },
+        {
+          "do": "폭 36mm, 길이 4m인지 보세요",
+          "more": "'좁은 폭'은 다른 제품이에요. 사진이 빨간 포장이면 1개짜리예요."
+        }
       ],
       "note": "12월 28일 판매량순에서는 1개짜리가 맨 위, 2개 묶음이 바로 다음이었어요. 순서는 바뀔 수 있어요."
     }
@@ -36,50 +68,140 @@
     "no": "003",
     "short": "세정티슈",
     "name": "쿼시 올인원 청소 세정 롤티슈 200매",
-    "tags": ["쿼시", "Quash", "세정티슈", "청소티슈", "롤티슈", "주방청소", "기름때"],
+    "tags": [
+      "쿼시",
+      "Quash",
+      "세정티슈",
+      "청소티슈",
+      "롤티슈",
+      "주방청소",
+      "기름때"
+    ],
     "line": "고기 구워 먹고 튄 기름, 한 장 꺼내서 닦으면 깔끔해요.",
     "image": "img/003.webp",
     "video": "https://www.youtube.com/shorts/cAhH7qTmjLY",
-    "link": { "store": "쿠팡", "url": "https://link.coupang.com/a/jPnrCIxVBs", "affiliate": true }
+    "link": {
+      "store": "쿠팡",
+      "url": "https://link.coupang.com/a/jPnrCIxVBs",
+      "affiliate": true
+    }
   },
   {
     "no": "004",
     "short": "립밤",
     "name": "바세린 립 테라피 립밤 7g",
-    "tags": ["바세린", "바셀린", "Vaseline", "립케어", "입술보호제", "립 테라피", "오리지널", "코코아버터"],
+    "tags": [
+      "바세린",
+      "바셀린",
+      "Vaseline",
+      "립케어",
+      "입술보호제",
+      "립 테라피",
+      "오리지널",
+      "코코아버터"
+    ],
     "line": "한 번 바르면 반나절은 가는 것 같아요.",
     "image": "img/004.webp",
     "video": "https://www.youtube.com/shorts/MsEuUdo-vYM",
-    "link": { "store": "쿠팡", "url": "https://link.coupang.com/a/jQZ3a3yaey", "affiliate": true }
+    "link": {
+      "store": "쿠팡",
+      "url": "https://link.coupang.com/a/jQZ3a3yaey",
+      "affiliate": true
+    }
   },
   {
     "no": "005",
     "short": "가습기",
     "name": "한경희 대용량 타워형 가열식 가습기 13L",
-    "tags": ["한경희", "HAAN", "가열식", "타워형", "대용량", "거실", "사무실", "IA-AHD2050"],
+    "tags": [
+      "한경희",
+      "HAAN",
+      "가열식",
+      "타워형",
+      "대용량",
+      "거실",
+      "사무실",
+      "IA-AHD2050"
+    ],
     "line": "물은 많이 들어가는데, 끓이는 통만 쏙 빼서 씻으면 돼요.",
     "image": "img/005.webp",
     "video": "https://www.youtube.com/shorts/je9rTZAESEs",
-    "link": { "store": "쿠팡", "url": "https://link.coupang.com/a/jSJr83VViC", "affiliate": true }
+    "link": {
+      "store": "쿠팡",
+      "url": "https://link.coupang.com/a/jSJr83VViC",
+      "affiliate": true
+    }
   },
   {
     "no": "006",
     "short": "토마토주스",
     "name": "포미 착즙 토마토주스 500ml",
-    "tags": ["포미", "Pomi", "토마토 주스", "착즙주스", "NFC", "아침대용", "이탈리아", "건강주스", "건강 주스", "건강음료"],
+    "tags": [
+      "포미",
+      "Pomi",
+      "토마토 주스",
+      "착즙주스",
+      "NFC",
+      "아침대용",
+      "이탈리아",
+      "건강주스",
+      "건강 주스",
+      "건강음료"
+    ],
     "line": "물 안 섞고 토마토 100%로만 갈았어요. 아침에 하나씩 들고 나가요.",
     "image": "img/006.webp",
     "video": "https://www.youtube.com/shorts/IfmGMpqIo6I",
-    "link": { "store": "쿠팡", "url": "https://link.coupang.com/a/jT1wWmqMvs", "affiliate": true }
+    "link": {
+      "store": "쿠팡",
+      "url": "https://link.coupang.com/a/jT1wWmqMvs",
+      "affiliate": true
+    }
   },
   {
     "no": "007",
     "short": "탄산수",
     "name": "더 빅토리아 탄산수 파인애플 무라벨 350ml",
-    "tags": ["빅토리아", "빅토리아 탄산수", "Victoria", "웅진", "파인애플", "탄산음료", "스파클링", "무라벨"],
+    "tags": [
+      "빅토리아",
+      "빅토리아 탄산수",
+      "Victoria",
+      "웅진",
+      "파인애플",
+      "탄산음료",
+      "스파클링",
+      "무라벨"
+    ],
     "line": "탄산이 세고 환타 맛이 꽤 나요. 이거 만나고부터는 콜라를 안 마셔요.",
     "image": "img/007.webp",
     "video": "https://www.youtube.com/shorts/xmYPq8eNgNY",
-    "link": { "store": "쿠팡", "url": "https://link.coupang.com/a/jT5ftUbSX6", "affiliate": true }
+    "link": {
+      "store": "쿠팡",
+      "url": "https://link.coupang.com/a/jT5ftUbSX6",
+      "affiliate": true
+    }
+  },
+  {
+    "no": "008",
+    "short": "창문 문풍지",
+    "name": "3M 스카치 투명 문풍지 좁은폭 25mm",
+    "tags": [
+      "창문",
+      "창틀",
+      "미닫이",
+      "좁은폭",
+      "틈막이",
+      "외풍",
+      "방풍",
+      "스카치",
+      "투명문풍지"
+    ],
+    "line": "창문 틈은 좁아서 좁은폭을 붙여요. 현관문에는 002번 넓은폭이에요.",
+    "image": "img/008.webp",
+    "video": "https://www.youtube.com/shorts/92EIGKeSb7U",
+    "link": {
+      "store": "쿠팡",
+      "url": "https://link.coupang.com/a/jUpvoqsJXM",
+      "affiliate": true
+    }
   }
 ]
