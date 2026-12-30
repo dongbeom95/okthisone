@@ -61,5 +61,14 @@
     "image": "img/005.webp",
     "video": "https://www.youtube.com/shorts/je9rTZAESEs",
     "link": { "store": "쿠팡", "url": "https://link.coupang.com/a/jSJr83VViC", "affiliate": true }
+  },
+  {
+    "no": "006",
+    "short": "토마토주스",
+    "name": "포미 착즙 토마토주스 500ml",
+    "tags": ["포미", "Pomi", "토마토 주스", "착즙주스", "NFC", "아침대용", "이탈리아"],
+    "line": "물 안 섞고 토마토 100%로만 갈았어요. 아침에 하나씩 들고 나가요.",
+    "image": "img/006.webp",
+    "link": { "store": "쿠팡", "url": "https://link.coupang.com/a/jT1wWmqMvs", "affiliate": true }
   }
 ]
