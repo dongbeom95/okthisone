@@ -203,5 +203,15 @@
       "url": "https://link.coupang.com/a/jUpvoqsJXM",
       "affiliate": true
     }
+  },
+  {
+    "no": "009",
+    "short": "정전기 키링",
+    "name": "정전기 방지 키홀더 CAR-K01 블루 6개",
+    "tags": ["정전기", "정전기방지", "키링", "키홀더", "열쇠고리", "차 문", "문고리", "자동차"],
+    "line": "만질 때 틱! 하면 키링. 고리 쪽 금속을 꽉 잡고 끝을 먼저 대세요.",
+    "image": "img/009.webp",
+    "video": "https://www.youtube.com/shorts/aKoNQtGypf8",
+    "link": {"store": "쿠팡", "url": "https://link.coupang.com/a/jV3dBHac1Y", "affiliate": true}
   }
 ]
