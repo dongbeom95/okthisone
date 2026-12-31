@@ -213,5 +213,15 @@
     "image": "img/009.webp",
     "video": "https://www.youtube.com/shorts/aKoNQtGypf8",
     "link": {"store": "쿠팡", "url": "https://link.coupang.com/a/jV3dBHac1Y", "affiliate": true}
+  },
+  {
+    "no": "010",
+    "short": "정전기 스프레이",
+    "name": "탐사 정전기 방지 스프레이 코튼향 500ml",
+    "tags": ["정전기", "정전기방지", "스프레이", "옷", "치마", "후리스", "니트", "탐사"],
+    "line": "옷이 착! 들러붙으면 스프레이. 향이 세다는 후기도 있으니 확인하세요.",
+    "image": "img/010.webp",
+    "video": "https://www.youtube.com/shorts/53vXrUcgMZE",
+    "link": {"store": "쿠팡", "url": "https://link.coupang.com/a/jWtF9q0GVE", "affiliate": true}
   }
 ]
